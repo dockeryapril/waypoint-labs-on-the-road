@@ -8,7 +8,8 @@ export interface Project {
   link?: string;
 }
 
-export const projects: Project[] = [
+// Archived portfolio entries, retained for future reference but not rendered.
+export const archivedProjects: Project[] = [
   {
     id: "loadmaster-gpt",
     name: "LoadMasterGPT",
@@ -34,7 +35,10 @@ export const projects: Project[] = [
     description: "Financial transparency tool for lease-operator truck drivers. Tracks escrow deductions, lease progress, and settlement breakdowns to provide clarity, accountability, and dispute-ready reporting.",
     status: "Concept",
     tags: ["AI", "Logistics", "Security"]
-  },
+  }
+];
+
+export const projects: Project[] = [
   {
     id: "importsmith",
     name: "ImportSmith",
