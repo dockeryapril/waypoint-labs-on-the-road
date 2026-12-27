@@ -10,7 +10,7 @@ export const Projects = () => {
           
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+        <div className={`grid gap-8 ${projects.length === 1 ? "max-w-2xl mx-auto" : "md:grid-cols-2"}`}>
           {projects.map(project => <ProjectCard key={project.id} project={project} />)}
         </div>
       </div>
