@@ -1,21 +1,28 @@
+import { useState } from "react";
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Services } from "@/components/Services";
+import { CaseStudy } from "@/components/CaseStudy";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
-import { WhoItsFor } from "@/components/WhoItsFor";
-import { Roadmap } from "@/components/Roadmap";
 import { Contact } from "@/components/Contact";
+import type { ServiceName } from "@/data/services";
+
 const Index = () => {
+  const [service, setService] = useState<ServiceName | "">("");
   return (
     <div className="min-h-screen">
-      <Hero />
-      <About />
-      <Projects />
-
-      <Contact />
-
-      {/* Footer */}
-      <footer className="py-8 px-4 border-t border-border bg-card/30">
-        <div className="max-w-7xl mx-auto text-center text-muted-foreground">
+      <Header />
+      <main>
+        <Hero />
+        <Services onSelect={setService} />
+        <CaseStudy />
+        <Projects />
+        <About />
+        <Contact service={service} onServiceChange={setService} />
+      </main>
+      <footer className="py-8 px-5 bg-waypoint-navy text-white/80 border-t border-white/15">
+        <div className="max-w-7xl mx-auto text-center text-sm">
           <p>&copy; {new Date().getFullYear()} Waypoint Labs LLC.</p>
         </div>
       </footer>
