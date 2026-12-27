@@ -29,7 +29,7 @@ export const Hero = () => (
           <div className="flex gap-1.5 px-3 py-2 border-b bg-white" aria-hidden="true">
             <span className="w-2 h-2 rounded-full bg-waypoint-pink" /><span className="w-2 h-2 rounded-full bg-waypoint-yellow" /><span className="w-2 h-2 rounded-full bg-slate-300" />
           </div>
-          <img src="/yardspace-home.jpg" width="1332" height="916" alt="The YardSpace Co. Shopify homepage with its preparedness hero and category navigation" className="block w-full h-auto" />
+          <img src="/yardspace-home-clean.jpg" width="1332" height="916" alt="The YardSpace Co. Shopify homepage with its preparedness hero and category navigation" className="block w-full h-auto" />
         </div>
         <p className="mt-4 text-sm leading-relaxed text-waypoint-navy">An owner-operated Shopify store, built around four preparedness categories.</p>
       </div>
