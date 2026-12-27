@@ -13,6 +13,9 @@ export const CaseStudy = () => (
           Founder April Dockery’s experience building and managing YardSpace brings a merchant’s perspective to Waypoint’s work. This is a working storefront, not a demo store.
         </p>
         <h3 className="text-lg font-bold mt-8 mb-4">Store milestones</h3>
+        <p className="mb-4 leading-relaxed text-foreground/80">
+          YardSpace’s preparedness-focused transition was documented by September 12, 2026. On October 30, 2026, it recorded its first verified paid order, without paid advertising. The first customer journey included Google discovery, an email signup, and the welcome offer.
+        </p>
         <dl className="grid grid-cols-2 gap-3">
           {[
             { value: "Oct. 30", label: "First verified paid order" },
@@ -26,7 +29,7 @@ export const CaseStudy = () => (
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-xs text-foreground/65">Shopify records, October 30 and December 27, 2026.</p>
+        <p className="mt-3 text-xs text-foreground/65">Store correspondence and Shopify records through December 27, 2026.</p>
         <h3 className="text-lg font-bold mt-8 mb-4">Work behind the storefront</h3>
         <ul className="space-y-3">
           {["Storefront design and category navigation", "Supplier research and catalog organization", "Product pricing, availability and delivery information", "Customer resources and shopping experience improvements"].map(item => (
