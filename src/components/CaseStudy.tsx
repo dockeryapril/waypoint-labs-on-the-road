@@ -18,9 +18,9 @@ export const CaseStudy = () => (
         </p>
         <dl className="grid grid-cols-2 gap-3">
           {[
-            { value: "Oct. 30", label: "First verified paid order" },
-            { value: "194", label: "Published products" },
-            { value: "272", label: "Product variants" },
+            { value: "$6.7K", label: "Sales in the first 25 calendar days of recorded sales" },
+            { value: "6", label: "Paid and fulfilled orders in that period" },
+            { value: "194", label: "Published products · 272 variants" },
             { value: "7", label: "Supplier brands represented" },
           ].map(({ value, label }) => (
             <div key={label} className="rounded-xl bg-card border border-border px-4 py-4">
@@ -29,7 +29,7 @@ export const CaseStudy = () => (
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-xs text-foreground/65">Store correspondence and Shopify records through December 27, 2026.</p>
+        <p className="mt-3 text-xs text-foreground/65">Sales period: October 30–November 23, 2026 (inclusive). Sales, not profit. Catalog snapshot: December 27, 2026. Source: Shopify records.</p>
         <h3 className="text-lg font-bold mt-8 mb-4">Work behind the storefront</h3>
         <ul className="space-y-3">
           {["Storefront design and category navigation", "Supplier research and catalog organization", "Product pricing, availability and delivery information", "Customer resources and shopping experience improvements"].map(item => (
