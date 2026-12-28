@@ -9,7 +9,7 @@ export const Services = ({ onSelect }: { onSelect: (service: ServiceName) => voi
       <div className="max-w-3xl mb-10">
         <p className="text-sm font-bold uppercase tracking-widest text-waypoint-navy/70 mb-3">Services</p>
         <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-waypoint-navy">Start where your store is.</h2>
-        <p className="mt-4 text-lg text-foreground/75 leading-relaxed">A clear review, targeted improvements or a new Shopify storefront. Choose the help you need and we’ll agree on the scope before work begins.</p>
+        <p className="mt-4 text-lg text-foreground/75 leading-relaxed">From a technical assessment to custom theme development and a full dropshipping storefront, choose the help you need. We’ll agree on the scope before work begins.</p>
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
         {services.map((service, index) => {
@@ -37,7 +37,7 @@ export const Services = ({ onSelect }: { onSelect: (service: ServiceName) => voi
         })}
       </div>
       <p className="mt-7 max-w-4xl text-sm leading-relaxed text-foreground/70">
-        Final scope and cost are agreed before work begins. Shopify subscriptions, domains, themes, apps, custom development and large catalogs are billed separately where applicable. Services do not guarantee sales, rankings or supplier approval.
+        Final scope and cost are agreed before work begins. Shopify subscriptions, domains, paid themes, apps, larger catalogs and complex development are quoted separately where applicable. Our services focus on storefront development and technical operations; advertising and marketing management are not included. Services do not guarantee sales, rankings or supplier approval.
       </p>
     </div>
   </section>

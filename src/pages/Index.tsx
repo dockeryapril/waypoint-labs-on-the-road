@@ -5,6 +5,7 @@ import { Services } from "@/components/Services";
 import { CaseStudy } from "@/components/CaseStudy";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
+import { TechnicalPortfolio } from "@/components/TechnicalPortfolio";
 import { Contact } from "@/components/Contact";
 import type { ServiceName } from "@/data/services";
 
@@ -17,6 +18,7 @@ const Index = () => {
         <Hero />
         <Services onSelect={setService} />
         <CaseStudy />
+        <TechnicalPortfolio onSelect={setService} />
         <Projects />
         <About />
         <Contact service={service} onServiceChange={setService} />

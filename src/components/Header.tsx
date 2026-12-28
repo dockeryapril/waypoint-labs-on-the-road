@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 const links = [
   ["Services", "#services"],
   ["Case Study", "#case-study"],
+  ["Technical Work", "#technical-work"],
   ["Projects", "#projects"],
   ["About", "#about"],
 ] as const;
