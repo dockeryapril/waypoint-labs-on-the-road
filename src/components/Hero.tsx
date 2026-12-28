@@ -6,13 +6,13 @@ export const Hero = () => (
       <div className="space-y-7">
         <div className="flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
           <MapPin className="w-5 h-5 text-waypoint-navy" aria-hidden="true" />
-          Shopify &amp; ecommerce services
+          Shopify development · Dropshipping specialization
         </div>
         <h1 className="text-[clamp(2.7rem,6vw,5.25rem)] leading-[1.03] font-bold tracking-tight max-w-3xl">
-          Practical technology.<br className="hidden sm:block" /> Better online businesses.
+          Technical Shopify solutions<br className="hidden sm:block" /> for dropshipping stores.
         </h1>
         <p className="text-lg sm:text-xl leading-relaxed max-w-xl text-waypoint-navy/85">
-          Waypoint Labs helps small businesses launch, improve, and manage their Shopify stores. Get hands-on support from someone who runs an ecommerce business, too.
+          Audit your storefront, add custom theme functionality or build a supplier-driven Shopify store. Get hands-on technical support from someone who runs a dropshipping business, too.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <a href="#services" className="inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 bg-waypoint-navy text-white font-semibold hover:bg-waypoint-slate">

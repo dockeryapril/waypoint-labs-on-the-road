@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Waypoint Labs",
-  tagline: "Practical technology. Better online businesses.",
-  description: "Shopify store audits, improvements and builds for small businesses. Founder-led ecommerce services and practical digital tools.",
+  tagline: "Technical Shopify solutions for dropshipping stores.",
+  description: "Technical Shopify audits, custom theme features and fixes, and dropshipping store builds. Founder-led Shopify development.",
   contact: {
     email: "waypointlabsllc@gmail.com",
     github: "https://github.com/dockeryapril/waypoint-labs-on-the-road",
