@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, Mail, Linkedin, Github } from "lucide-react";
+import { ArrowUpRight, Mail, Linkedin } from "lucide-react";
 import { services, type ServiceName } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 
@@ -45,7 +45,6 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
           <div className="mt-8 flex flex-col gap-4">
             <a className="inline-flex items-center gap-2 underline underline-offset-4 break-all text-white" href={`mailto:${siteConfig.contact.email}`}><Mail className="w-5 h-5 shrink-0" aria-hidden="true" />{siteConfig.contact.email}</a>
             <a className="inline-flex items-center gap-2 text-white/85 hover:underline" href={siteConfig.contact.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin className="w-5 h-5" aria-hidden="true" />LinkedIn <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
-            <a className="inline-flex items-center gap-2 text-white/85 hover:underline" href={siteConfig.contact.github} target="_blank" rel="noopener noreferrer"><Github className="w-5 h-5" aria-hidden="true" />GitHub <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
           </div>
         </div>
         <div className="rounded-2xl p-6 sm:p-8 bg-card text-waypoint-navy">
