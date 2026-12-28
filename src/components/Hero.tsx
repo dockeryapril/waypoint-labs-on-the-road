@@ -6,7 +6,7 @@ export const Hero = () => (
       <div className="space-y-7">
         <div className="flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
           <MapPin className="w-5 h-5 text-waypoint-navy" aria-hidden="true" />
-          Shopify development · Dropshipping specialization
+          Custom Shopify &amp; E-commerce Development
         </div>
         <h1 className="text-[clamp(2.7rem,6vw,5.25rem)] leading-[1.03] font-bold tracking-tight max-w-3xl">
           Technical Shopify solutions<br className="hidden sm:block" /> for dropshipping stores.
