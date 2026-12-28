@@ -19,10 +19,10 @@ export const services = [
     qualifier: "Starting at",
     intro: "Add the functionality your store needs or fix the things that aren't working, without rebuilding everything.",
     features: [
-      "Shopify Liquid, CSS and JavaScript theme changes",
-      "Product-page features, stock messaging and delivery estimates",
-      "Layout, navigation and variant-selection fixes",
-      "Agreed scope, up to 4 hours in the starting package",
+      "Shopify Liquid, CSS and JavaScript theme development",
+      "Product-page features, variant-selection fixes, stock messaging and delivery estimates",
+      "Layout and navigation improvements",
+      "Defined project scope, testing and handoff",
     ],
   },
   {
