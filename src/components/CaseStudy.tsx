@@ -46,7 +46,7 @@ export const CaseStudy = () => (
         <div>
           <p className="font-bold uppercase text-xs tracking-widest text-waypoint-navy/70 mb-3">The work behind the results</p>
           <h3 className="text-3xl font-bold tracking-tight text-waypoint-navy">From storefront to actual business operations.</h3>
-          <p className="mt-4 leading-relaxed text-foreground/80">YardSpace's preparedness-focused transition was documented by September 12, 2026. Founder April Dockery built and manages the store, bringing a merchant's perspective to Waypoint's work.</p>
+          <p className="mt-4 leading-relaxed text-foreground/80">The challenge was to create a cohesive storefront for multiple suppliers, product categories and shipping requirements while keeping the business manageable behind the scenes.</p>
           <dl className="mt-6 grid grid-cols-2 gap-3">
             {[{value:"194",label:"Published products · 272 variants"},{value:"7",label:"Supplier brands represented"}].map(({value,label}) => <div key={label} className="rounded-xl bg-card border border-border px-4 py-4"><dd className="text-3xl font-bold tracking-tight text-waypoint-navy">{value}</dd><dt className="mt-1 text-sm text-foreground/75">{label}</dt></div>)}
           </dl>
