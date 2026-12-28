@@ -31,7 +31,7 @@ export const Hero = () => (
           </div>
           <img src="/yardspace-home-clean.jpg" width="1332" height="916" alt="The YardSpace Co. Shopify homepage with its preparedness hero and category navigation" className="block w-full h-auto" />
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-waypoint-navy">An owner-operated Shopify store, built around four preparedness categories.</p>
+        <p className="mt-4 text-sm leading-relaxed text-waypoint-navy">An owner-operated Shopify store, built around home preparedness and self sufficiency.</p>
       </div>
     </div>
   </section>
