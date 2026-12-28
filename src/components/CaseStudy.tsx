@@ -17,7 +17,7 @@ export const CaseStudy = () => (
             <p className="mt-3 text-sm text-white/75">October 30–November 23, 2026</p>
           </div>
           <dl className="grid grid-cols-2 gap-3">
-            {[{ value: "6", label: "Paid orders · all fulfilled by Dec. 28" }, { value: "$1,123.34", label: "Average order value" }].map(({value,label}) => (
+            {[{ value: "6", label: "Paid orders · all fulfilled" }, { value: "$1,123.34", label: "Average order value" }].map(({value,label}) => (
               <div key={label} className="p-4 sm:p-5 border border-white/20 rounded-xl bg-white/5"><dd className="text-xl sm:text-3xl font-bold tracking-tight text-waypoint-yellow">{value}</dd><dt className="mt-2 text-sm text-white/80">{label}</dt></div>
             ))}
           </dl>
@@ -31,7 +31,7 @@ export const CaseStudy = () => (
         <div className="bg-white border-y border-border">
           <img src="/yardspace-sales-proof.png" width="1138" height="610" alt="Shopify Analytics for October 30 through November 23, 2026: $6,740.05 total sales, six orders, five orders fulfilled during the reporting period." className="block w-full h-auto" />
         </div>
-        <figcaption className="px-5 py-4 sm:px-7 text-xs text-foreground/70">Original Shopify Analytics screenshot for Oct 30–Nov 23. Five orders were fulfilled within the reporting period; all six paid orders were confirmed fulfilled by Dec 28.</figcaption>
+        <figcaption className="px-5 py-4 sm:px-7 text-xs text-foreground/70">Original Shopify Analytics screenshot for Oct 30–Nov 23. Five orders were fulfilled within the reporting period; the sixth was fulfilled afterward.</figcaption>
       </figure>
       <div className="mt-6 rounded-xl bg-card border border-border p-5 sm:p-7 shadow-sm grid sm:grid-cols-[auto_1fr] gap-5 sm:gap-8 items-center">
         <div>
