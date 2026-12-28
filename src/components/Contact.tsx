@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Mail, Linkedin, Github } from "lucide-react";
 import { services, type ServiceName } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
@@ -9,30 +9,51 @@ interface ContactProps {
 }
 
 export const Contact = ({ service, onServiceChange }: ContactProps) => {
-  const [draft, setDraft] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
+  const [submission, setSubmission] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const submitting = useRef(false);
 
-  function prepareInquiry(event: FormEvent<HTMLFormElement>) {
+  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const subject = `Waypoint inquiry: ${service || "General project"}`;
-    const body = [
-      "Hello Waypoint Labs,",
-      "",
-      `Name: ${values.get("name")}`,
-      `Email: ${values.get("email")}`,
-      `Service: ${service || "Not sure yet"}`,
-      `Store or website: ${values.get("store") || "Not provided"}`,
-      "",
-      "Project details:",
-      String(values.get("details") || ""),
-    ].join("\n");
-    const url = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setDraft(body);
-    setCopied(false);
-    setCopyFailed(false);
-    window.location.href = url;
+    if (submitting.current) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+
+    submitting.current = true;
+    setSubmission("sending");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${siteConfig.contact.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          name: String(values.get("name") || "").trim(),
+          email: String(values.get("email") || "").trim(),
+          service: service || "Not sure yet",
+          store: String(values.get("store") || "").trim() || "Not provided",
+          details: String(values.get("details") || "").trim(),
+          _subject: `Waypoint inquiry: ${service || "General project"}`,
+          _template: "table",
+          _url: "https://waypointlabsllc.com/#contact",
+          _honey: String(values.get("_honey") || ""),
+        }),
+      });
+      const result = await response.json() as { success?: boolean | string; message?: string };
+      if (!response.ok || (result.success !== true && result.success !== "true") ||
+          /activat|confirm (?:your|the) (?:email|form)|captcha/i.test(result.message || "")) {
+        throw new Error("Submission could not be confirmed");
+      }
+      form.reset();
+      onServiceChange("");
+      setSubmission("sent");
+    } catch {
+      setSubmission("error");
+    } finally {
+      window.clearTimeout(timeout);
+      submitting.current = false;
+    }
   }
 
   const fieldClass = "rounded-lg border border-border bg-white text-waypoint-navy px-3 py-3 w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
@@ -51,7 +72,11 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
           </div>
         </div>
         <div className="rounded-2xl p-6 sm:p-8 bg-card text-waypoint-navy">
-          <form onSubmit={prepareInquiry} className="space-y-5">
+          <form onSubmit={sendInquiry} className="space-y-5" aria-busy={submission === "sending"}>
+            <div hidden aria-hidden="true">
+              <label htmlFor="website-extra">Leave this field blank</label>
+              <input id="website-extra" name="_honey" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             <div>
               <label htmlFor="name" className="block text-sm font-semibold mb-2">Your name</label>
               <input id="name" name="name" autoComplete="name" required maxLength={120} className={fieldClass} />
@@ -75,22 +100,22 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
               <label htmlFor="details" className="block text-sm font-semibold mb-2">Tell us about your project</label>
               <textarea id="details" name="details" rows={4} required maxLength={1500} className={fieldClass + " resize-y"} placeholder="What would you like to improve or build?" />
             </div>
-            <button type="submit" className="w-full min-h-12 rounded-lg px-4 py-3 bg-waypoint-yellow text-waypoint-navy font-bold hover:brightness-95">
-              Open email draft
+            <button type="submit" disabled={submission === "sending"} className="w-full min-h-12 rounded-lg px-4 py-3 bg-waypoint-yellow text-waypoint-navy font-bold hover:brightness-95 disabled:opacity-60 disabled:cursor-wait">
+              {submission === "sending" ? "Sending…" : "Send inquiry"}
             </button>
-            <p className="text-xs leading-relaxed text-foreground/75">This opens a message addressed to Waypoint in your email app. Review and send the email there. This site does not store or submit your inquiry.</p>
+            <p className="text-xs leading-relaxed text-foreground/75">Your inquiry will be sent to Waypoint via FormSubmit. Please don’t include passwords or payment information.</p>
+            {submission === "sent" && (
+              <p role="status" className="rounded-lg border border-waypoint-navy/20 bg-waypoint-navy/5 p-3 text-sm font-medium">
+                Thank you! Your inquiry has been submitted.
+              </p>
+            )}
+            {submission === "error" && (
+              <p role="alert" className="rounded-lg border border-destructive/40 p-3 text-sm">
+                We couldn't confirm your submission. Your details are still here. If you're unsure whether it reached us, contact us at{" "}
+                <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold underline break-all">{siteConfig.contact.email}</a>.
+              </p>
+            )}
           </form>
-          {draft && (
-            <div className="mt-5 pt-5 border-t border-border">
-              <p className="text-sm font-semibold">Your inquiry is ready. If your email app didn’t open, copy this text.</p>
-              <textarea className={fieldClass + " mt-3 text-sm"} rows={5} aria-label="Prepared inquiry" readOnly value={draft} />
-              <button type="button" className="mt-2 underline text-sm font-semibold" onClick={async () => {
-                try { await navigator.clipboard.writeText(draft); setCopied(true); setCopyFailed(false); }
-                catch { setCopyFailed(true); }
-              }}>Copy inquiry text</button>
-              <p className="text-sm mt-2" role="status">{copied ? "Copied. Paste it into your email and send." : copyFailed ? "Select and copy the inquiry above." : ""}</p>
-            </div>
-          )}
         </div>
       </div>
     </section>
