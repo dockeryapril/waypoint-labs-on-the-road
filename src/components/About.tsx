@@ -7,7 +7,7 @@ export const About = () => (
         Waypoint Labs LLC is an independent technical Shopify studio founded by April Dockery. We specialize in supplier-driven ecommerce and dropshipping, including high-ticket stores, with a focus on storefront audits, theme development, and store builds. We also develop tools that simplify product catalogs and everyday store operations.
       </p>
       <p className="text-lg leading-relaxed text-foreground/80 mt-4">
-        We focus on the technical side of Shopify, not managing advertising or marketing campaigns. We believe in clear deliverables, honest expectations and helping business owners understand and manage what we build.
+        We focus on the technical side of Shopify. We believe in clear deliverables, honest expectations and helping business owners understand and manage what we build.
       </p>
     </div>
   </section>
