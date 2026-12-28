@@ -15,13 +15,13 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 96%;
-    --foreground: 0 0% 9%;
+    --foreground: var(--waypoint-navy);
 
     --card: 0 0% 98%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: var(--waypoint-navy);
 
     --popover: 0 0% 89%;
-    --popover-foreground: 0 0% 9%;
+    --popover-foreground: var(--waypoint-navy);
 
     --primary: 330 90% 55%;
     --primary-foreground: 0 0% 100%;
@@ -30,10 +30,10 @@ All colors MUST be HSL.
     --secondary-foreground: 0 0% 98%;
 
     --muted: 0 0% 63%;
-    --muted-foreground: 0 0% 9%;
+    --muted-foreground: var(--waypoint-navy);
 
     --accent: 50 100% 50%;
-    --accent-foreground: 0 0% 9%;
+    --accent-foreground: var(--waypoint-navy);
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 85% 97%;
@@ -57,7 +57,7 @@ All colors MUST be HSL.
     --chart-4: 320 85% 50%;
     --chart-5: 0 0% 45%;
     --sidebar: 0 0% 98%;
-    --sidebar-foreground: 0 0% 9%;
+    --sidebar-foreground: var(--waypoint-navy);
     --sidebar-primary: 20 90% 48%;
     --sidebar-primary-foreground: 33 100% 96%;
     --sidebar-accent: 0 0% 32%;
@@ -92,7 +92,7 @@ All colors MUST be HSL.
     --muted: 0 0% 45%;
     --muted-foreground: 0 0% 98%;
     --accent: 50 100% 50%;
-    --accent-foreground: 0 0% 9%;
+    --accent-foreground: var(--waypoint-navy);
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 85% 97%;
     --border: 0 0% 32%;
@@ -108,7 +108,7 @@ All colors MUST be HSL.
     --sidebar-primary: 330 90% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 50 100% 50%;
-    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-accent-foreground: var(--waypoint-navy);
     --sidebar-border: 0 0% 32%;
     --sidebar-ring: 330 90% 60%;
     --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
