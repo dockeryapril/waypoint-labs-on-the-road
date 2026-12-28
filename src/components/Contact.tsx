@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, Mail, Linkedin, Github } from "lucide-react";
 import { services, type ServiceName } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
@@ -9,51 +9,28 @@ interface ContactProps {
 }
 
 export const Contact = ({ service, onServiceChange }: ContactProps) => {
-  const [submission, setSubmission] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const submitting = useRef(false);
+  const [sending, setSending] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (submitting.current) return;
-    const form = event.currentTarget;
-    const values = new FormData(form);
-
-    submitting.current = true;
-    setSubmission("sending");
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 20000);
-
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${siteConfig.contact.email}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          name: String(values.get("name") || "").trim(),
-          email: String(values.get("email") || "").trim(),
-          service: service || "Not sure yet",
-          store: String(values.get("store") || "").trim() || "Not provided",
-          details: String(values.get("details") || "").trim(),
-          _subject: `Waypoint inquiry: ${service || "General project"}`,
-          _template: "table",
-          _url: "https://waypointlabsllc.com/#contact",
-          _honey: String(values.get("_honey") || ""),
-        }),
-      });
-      const result = await response.json() as { success?: boolean | string; message?: string };
-      if (!response.ok || (result.success !== true && result.success !== "true") ||
-          /activat|confirm (?:your|the) (?:email|form)|captcha/i.test(result.message || "")) {
-        throw new Error("Submission could not be confirmed");
-      }
-      form.reset();
-      onServiceChange("");
-      setSubmission("sent");
-    } catch {
-      setSubmission("error");
-    } finally {
-      window.clearTimeout(timeout);
-      submitting.current = false;
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("inquiry") === "sent") {
+      setSubmitted(true);
+      url.searchParams.delete("inquiry");
+      window.history.replaceState(window.history.state, "", url);
     }
+    const resetSending = () => setSending(false);
+    window.addEventListener("pageshow", resetSending);
+    return () => window.removeEventListener("pageshow", resetSending);
+  }, []);
+
+  function sendInquiry(event: FormEvent<HTMLFormElement>) {
+    if (sending) {
+      event.preventDefault();
+      return;
+    }
+    setSubmitted(false);
+    setSending(true);
   }
 
   const fieldClass = "rounded-lg border border-border bg-white text-waypoint-navy px-3 py-3 w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
@@ -72,7 +49,11 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
           </div>
         </div>
         <div className="rounded-2xl p-6 sm:p-8 bg-card text-waypoint-navy">
-          <form onSubmit={sendInquiry} className="space-y-5" aria-busy={submission === "sending"}>
+          <form action={`https://formsubmit.co/${siteConfig.contact.email}`} method="POST" onSubmit={sendInquiry} className="space-y-5" aria-busy={sending}>
+            <input type="hidden" name="_subject" value={`Waypoint inquiry: ${service || "General project"}`} />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_url" value="https://waypointlabsllc.com/" />
+            <input type="hidden" name="_next" value="https://waypointlabsllc.com/?inquiry=sent#contact" />
             <div hidden aria-hidden="true">
               <label htmlFor="website-extra">Leave this field blank</label>
               <input id="website-extra" name="_honey" type="text" tabIndex={-1} autoComplete="off" />
@@ -100,19 +81,13 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
               <label htmlFor="details" className="block text-sm font-semibold mb-2">Tell us about your project</label>
               <textarea id="details" name="details" rows={4} required maxLength={1500} className={fieldClass + " resize-y"} placeholder="What would you like to improve or build?" />
             </div>
-            <button type="submit" disabled={submission === "sending"} className="w-full min-h-12 rounded-lg px-4 py-3 bg-waypoint-yellow text-waypoint-navy font-bold hover:brightness-95 disabled:opacity-60 disabled:cursor-wait">
-              {submission === "sending" ? "Sending…" : "Send inquiry"}
+            <button type="submit" disabled={sending} className="w-full min-h-12 rounded-lg px-4 py-3 bg-waypoint-yellow text-waypoint-navy font-bold hover:brightness-95 disabled:opacity-60 disabled:cursor-wait">
+              {sending ? "Sending…" : "Send inquiry"}
             </button>
-            <p className="text-xs leading-relaxed text-foreground/75">Your inquiry will be sent to Waypoint via FormSubmit. Please don’t include passwords or payment information.</p>
-            {submission === "sent" && (
+            <p className="text-xs leading-relaxed text-foreground/75">Your inquiry will be sent to Waypoint via FormSubmit. You may be asked to verify you’re human. Please don’t include passwords or payment information.</p>
+            {submitted && (
               <p role="status" className="rounded-lg border border-waypoint-navy/20 bg-waypoint-navy/5 p-3 text-sm font-medium">
                 Thank you! Your inquiry has been submitted.
-              </p>
-            )}
-            {submission === "error" && (
-              <p role="alert" className="rounded-lg border border-destructive/40 p-3 text-sm">
-                We couldn't confirm your submission. Your details are still here. If you're unsure whether it reached us, contact us at{" "}
-                <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold underline break-all">{siteConfig.contact.email}</a>.
               </p>
             )}
           </form>
