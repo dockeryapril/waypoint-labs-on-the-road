@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 export const PastBuilds = () => (
   <section id="past-builds" className="px-5 py-16 sm:py-24 bg-background border-b border-border">
@@ -34,7 +34,6 @@ export const PastBuilds = () => (
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs leading-relaxed text-foreground/70">Original project imagery published January 6, 2019.</p>
-            <a href="https://www.behance.net/gallery/74485101/Nomad-Hustler-Co-Ecommerce-Branding" target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center text-sm font-semibold text-waypoint-navy underline underline-offset-4">View original project <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
           </div>
         </div>
       </article>
