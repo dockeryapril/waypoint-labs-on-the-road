@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { ArrowUpRight, Mail, Linkedin } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { ArrowUpRight, Linkedin } from "lucide-react";
 import { services, type ServiceName } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 
@@ -11,26 +11,45 @@ interface ContactProps {
 export const Contact = ({ service, onServiceChange }: ContactProps) => {
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const sendingRef = useRef(false);
 
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    if (url.searchParams.get("inquiry") === "sent") {
-      setSubmitted(true);
-      url.searchParams.delete("inquiry");
-      window.history.replaceState(window.history.state, "", url);
-    }
-    const resetSending = () => setSending(false);
-    window.addEventListener("pageshow", resetSending);
-    return () => window.removeEventListener("pageshow", resetSending);
-  }, []);
+  async function sendInquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sendingRef.current) return;
 
-  function sendInquiry(event: FormEvent<HTMLFormElement>) {
-    if (sending) {
-      event.preventDefault();
-      return;
-    }
-    setSubmitted(false);
+    sendingRef.current = true;
     setSending(true);
+    setSubmitted(false);
+    setError("");
+
+    const form = event.currentTarget;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${siteConfig.contact.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== "true")) {
+        throw new Error("FormSubmit did not confirm the inquiry.");
+      }
+      setSubmitted(true);
+      form.reset();
+      onServiceChange("");
+    } catch {
+      setError("We couldn't confirm receipt of your inquiry. Please wait a moment before trying again, to avoid sending it twice.");
+    } finally {
+      window.clearTimeout(timeout);
+      sendingRef.current = false;
+      setSending(false);
+    }
   }
 
   const fieldClass = "rounded-lg border border-border bg-white text-waypoint-navy px-3 py-3 w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary";
@@ -43,16 +62,14 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
           <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">Let’s talk about your store.</h2>
           <p className="mt-5 text-lg leading-relaxed text-white/80">Tell us about your store, the feature you need, or the dropshipping business you’d like to build.</p>
           <div className="mt-8 flex flex-col gap-4">
-            <a className="inline-flex items-center gap-2 underline underline-offset-4 break-all text-white" href={`mailto:${siteConfig.contact.email}`}><Mail className="w-5 h-5 shrink-0" aria-hidden="true" />{siteConfig.contact.email}</a>
             <a className="inline-flex items-center gap-2 text-white/85 hover:underline" href={siteConfig.contact.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin className="w-5 h-5" aria-hidden="true" />LinkedIn <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
           </div>
         </div>
         <div className="rounded-2xl p-6 sm:p-8 bg-card text-waypoint-navy">
-          <form action={`https://formsubmit.co/${siteConfig.contact.email}`} method="POST" onSubmit={sendInquiry} className="space-y-5" aria-busy={sending}>
+          <form onSubmit={sendInquiry} className="space-y-5" aria-busy={sending}>
             <input type="hidden" name="_subject" value={`Waypoint inquiry: ${service || "General project"}`} />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_url" value="https://waypointlabsllc.com/" />
-            <input type="hidden" name="_next" value="https://waypointlabsllc.com/?inquiry=sent#contact" />
             <div hidden aria-hidden="true">
               <label htmlFor="website-extra">Leave this field blank</label>
               <input id="website-extra" name="_honey" type="text" tabIndex={-1} autoComplete="off" />
@@ -84,6 +101,11 @@ export const Contact = ({ service, onServiceChange }: ContactProps) => {
               {sending ? "Sending…" : "Send inquiry"}
             </button>
             <p className="text-xs leading-relaxed text-foreground/75">Your inquiry will be sent to Waypoint via FormSubmit. You may be asked to verify you’re human. Please don’t include passwords or payment information.</p>
+            {error && (
+              <p role="alert" className="rounded-lg border border-waypoint-navy/20 bg-waypoint-navy/5 p-3 text-sm font-medium">
+                {error}
+              </p>
+            )}
             {submitted && (
               <p role="status" className="rounded-lg border border-waypoint-navy/20 bg-waypoint-navy/5 p-3 text-sm font-medium">
                 Thank you! Your inquiry has been submitted.
